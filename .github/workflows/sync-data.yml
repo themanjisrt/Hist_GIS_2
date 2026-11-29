@@ -1,0 +1,38 @@
+name: Sync portal data
+
+# Rebuilds data/processed/dashboard_data.json from your data source and commits it,
+# so a static host (GitHub Pages) always shows your latest spreadsheet.
+on:
+  schedule:
+    - cron: "17 * * * *"        # every hour
+  workflow_dispatch:             # "Run workflow" button in the Actions tab
+  push:
+    paths:
+      - "data/source/**"
+      - "config.json"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pandas openpyxl
+      - name: Build dashboard_data.json
+        run: python scripts/export_data.py
+        # Optional: keep the sheet ID out of config.json by adding a repo variable
+        # PORTAL_SHEET_ID and uncommenting:
+        # env:
+        #   PORTAL_SHEET_ID: ${{ vars.PORTAL_SHEET_ID }}
+      - name: Commit if changed
+        run: |
+          git config user.name "portal-sync-bot"
+          git config user.email "portal-sync-bot@users.noreply.github.com"
+          git add data/processed/dashboard_data.json
+          git diff --staged --quiet || git commit -m "Sync portal data" && git push
