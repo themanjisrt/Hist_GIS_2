@@ -1,0 +1,18 @@
+{
+  "source": "google_sheets",
+  "csv_dir": "data/source",
+  "excel_file": "data/source/portal_data.xlsx",
+  "google_sheets": {
+    "spreadsheet_id": "13MD6PjKTPIvn5HKDD6lOQA5aTJPtnooD",
+    "tabs": {
+      "petitioners": "petitioners",
+      "locations": "locations",
+      "receivers": "receivers",
+      "defendants": "defendants",
+      "financial_claims": "financial_claims",
+      "admin_hierarchy": "admin_hierarchy",
+      "resolutions": "resolutions"
+    }
+  },
+  "refresh_seconds": 300
+}
