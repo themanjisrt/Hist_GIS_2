@@ -14,5 +14,5 @@
       "resolutions": "resolutions"
     }
   },
-  "refresh_seconds": 300
+  "refresh_seconds": 25
 }
