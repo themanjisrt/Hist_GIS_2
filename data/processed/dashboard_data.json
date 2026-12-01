@@ -485,6 +485,33 @@
       "complaint_subject": "",
       "month": "",
       "year": null
+    },
+    {
+      "decree_id": 59,
+      "petitioner_name": "Vestal",
+      "petitioner_title": "",
+      "petitioner_gender": "",
+      "complaint_subject": "",
+      "month": "",
+      "year": null
+    },
+    {
+      "decree_id": 60,
+      "petitioner_name": "Endicot",
+      "petitioner_title": "",
+      "petitioner_gender": "",
+      "complaint_subject": "",
+      "month": "",
+      "year": null
+    },
+    {
+      "decree_id": 61,
+      "petitioner_name": "Kayseri",
+      "petitioner_title": "",
+      "petitioner_gender": "",
+      "complaint_subject": "",
+      "month": "",
+      "year": null
     }
   ],
   "locations": [
