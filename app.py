@@ -64,6 +64,13 @@ def home():
     return send_file(HTML_FILE)
 
 
+@app.get("/config.json")
+def config_file():
+    response = send_file(export_data.CONFIG_FILE, mimetype="application/json")
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.get("/dashboard_data.json")
 @app.get("/data/processed/dashboard_data.json")
 @app.get("/api/data")

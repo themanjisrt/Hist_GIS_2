@@ -38,7 +38,8 @@ The project structure links five primary relational entities:
 The portal is **data-driven**. You never paste rows into HTML or JavaScript. Edit a table, and the portal updates.
 
 ```
-CSV files  /  Excel workbook  /  Google Sheet   →   scripts/export_data.py   →   dashboard_data.json   →   portal
+Google Sheet  →  webpage reads the seven public tabs on page load
+CSV / Excel   →  scripts/export_data.py  →  dashboard_data.json  →  portal
 ```
 
 There are seven tables, all linked by `decree_id`: `petitioners`, `locations`, `receivers`, `defendants`,
@@ -53,7 +54,7 @@ See [DATA_ENTRY_GUIDE.md](DATA_ENTRY_GUIDE.md) for column-by-column rules.
 |---|---|---|---|
 | CSV files | `"csv"` | `data/source/*.csv` | on the next page load after you save (Flask) |
 | Excel | `"excel"` | `data/source/portal_data.xlsx` (7 sheets) | on the next page load after you save (Flask) |
-| Google Sheets | `"google_sheets"` | a Google Sheet (7 tabs) | within `refresh_seconds` (default 5 min), or instantly via `/api/refresh` |
+| Google Sheets | `"google_sheets"` | a Google Sheet (7 tabs) | directly from Google Sheets each time the webpage loads |
 
 **Google Sheets setup (once):**
 1. Run `python scripts/make_excel_template.py`, upload `data/source/portal_data.xlsx` to Google Drive, and open it with *Save as Google Sheets*. Tab names must stay exactly as they are.
@@ -62,8 +63,9 @@ See [DATA_ENTRY_GUIDE.md](DATA_ENTRY_GUIDE.md) for column-by-column rules.
 
 ### Keeping the portal in sync
 
-- **Flask (`python app.py`)**: automatic, as in the table above. Open `/api/refresh` to force a sync and `/api/status` to see row counts, validation warnings and the last error. If the sheet is unreachable, the portal keeps showing the last good data.
-- **GitHub Pages (static)**: `.github/workflows/sync-data.yml` rebuilds and commits `dashboard_data.json` every hour, on every push that touches `data/source/`, and on demand from the *Actions* tab.
+- **Google Sheets**: the webpage reads all seven tabs directly from the configured sheet on each page load. The sheet must be shared as **Anyone with the link: Viewer**.
+- **Flask (`python app.py`)**: reads the Google Sheet on page load and serves `config.json` to the dashboard. Open `/api/refresh` to rebuild the JSON snapshot and `/api/status` to see row counts, validation warnings and the last error.
+- **GitHub Pages (static)**: the webpage reads the Google Sheet directly. `.github/workflows/sync-data.yml` also rebuilds and commits the JSON snapshot every hour, on relevant pushes, and on demand from the *Actions* tab.
 - **Manual**: `python scripts/export_data.py` (add `--source excel` to override, or `--strict` to fail on validation warnings).
 
 The sync cleans the data for you: it removes blank rows, converts `1.0` to `1`, treats `null` as empty, fixes `woman` → `female`, calculates `normalized_gurus` (guruş + akçe ÷ 80) when blank, drops map points with invalid coordinates, and warns about unknown `decree_id`s or decrees missing rows in a table.
