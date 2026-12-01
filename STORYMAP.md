@@ -66,7 +66,7 @@ and institutionalizing a unique class of registers known as *Şikayet Defterleri
 1742, at which point the government localized them according to their respective
 regions.
 
-Figure: Map of the Ottoman Empire. Figure: Şikayet Defteri 1649–1650.
+*Figure: Map of the Ottoman Empire. Figure: Şikayet Defteri 1649–1650.*
 
 In this project, by focusing on the *1 numaralı Şikayet Defteri* (Register of
 Complaint no. 1), I will be analyzing the spatial aspect of the registers. No. 1
@@ -88,7 +88,7 @@ Muslim or non-Muslim, Ottoman or non-Ottoman, merchant or artisan, elite or
 villager, had the right to send a petition to Istanbul; however, this project
 will center on the practice of sending petitions.
 
-Figure: The first page and entries of the no. 1 Şikayet Defteri.
+*Figure: The first page and entries of the no. 1 Şikayet Defteri.*
 
 Register of Complaint no. 1 (A.{DVNSŞKT.d...1) will serve as the primary source
 and dataset of this project and will make a draft for a global, detailed,
@@ -131,7 +131,7 @@ One, the Empire divided into 30 nation-states. Due to its profound impact on
 culture, politics, economy, and institutions, understanding the Ottoman Empire
 remains crucial.
 
-Figure: Mountainsides in the Ottoman Epirus (elevation map).
+*Figure: Mountainsides in the Ottoman Epirus (elevation map).*
 
 The project primarily focuses on Western Greece and Southern Albania, where
 Ioannina (Yanya) and Vlorë (Avlonya) are two important Ottoman cities at the
@@ -158,7 +158,7 @@ built his career as the overseer of the mountains, and he established mountain
 routes for better transportation of military and goods. With georeferencing,
 MapOE is bridging geography and economy.
 
-Figure: Environment, Topographies, and Infrastructure.
+*Figure: Environment, Topographies, and Infrastructure.*
 
 The Mapping Ottoman Epirus (MapOE) project builds a historical gazetteer (a
 geographic dictionary of place names) using primary archival sources to enable
@@ -167,14 +167,14 @@ Collection of Papers at the Gennadius Library Archives containing 1500 military,
 diplomatic, administrative, and private documents between 1789 and 1822. The
 data indicated 1957 unique sites across Epirus and the broader Ottoman Empire.
 
-Figure: Gazetteer of Ali Pasha Archive.
+*Figure: Gazetteer of Ali Pasha Archive.*
 
 The project, also, included sources from Ottoman Imperial Archives (BOA) in
 Istanbul, which emerged from 5000 documents.
 
 #### The 1832/33 Ottoman Property Survey of Cyprus
 
-Figure: The first triangulated survey of Cyprus by Kitchener.
+*Figure: The first triangulated survey of Cyprus by Kitchener.*
 
 The project named The 1832/33 Ottoman Property Survey of Cyprus (Economy,
 Environment, and Landscape in the Cypriot Longue Durée), supervised by Christos
@@ -704,7 +704,7 @@ infrastructure for the Ottoman petitioning mechanism.
 
 - **Primary source:** *1 Numaralı Şikâyet Defteri* (Register of Complaint no.
   1), H. 1059–1060 / 1649–1650 CE. Türkiye Cumhuriyeti Cumhurbaşkanlığı Devlet
-  Arşivleri Başkanlığı (Presidency of State Archives), A.{DVNSŞKT.d...1.
+  Arşivleri Başkanlığı (Presidency of State Archives), A.DVNSŞKT.d...1.
 - **Place names:** Türkiye Cumhuriyeti Cumhurbaşkanlığı Devlet Arşivleri
   Başkanlığı. *Kaynaklarıyla Osmanlı Coğrafyası Yer Adları Sözlüğü* (Dictionary
   of Ottoman Geographical Place Names with Sources). Istanbul: T.C.
@@ -721,7 +721,7 @@ infrastructure for the Ottoman petitioning mechanism.
 
 - ***1 Numaralı Şikâyet Defteri* — Register of Complaint no. 1:** The project's
   primary source (1649–1650, 860 entries).
-- ***Akçe* — Akçe (aspre):** The basic small silver coin and unit of account
+- ***Akçe* — Akçe (asper):** The basic small silver coin and unit of account
   (`amount_akce`).
 - **BOA (Başbakanlık Osmanlı Arşivi) — Ottoman Imperial Archives:** The Ottoman
   archive in Istanbul.
