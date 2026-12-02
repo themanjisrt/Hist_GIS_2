@@ -478,40 +478,22 @@
       "year": null
     },
     {
-      "decree_id": 58,
-      "petitioner_name": "bİNGHAMTON",
-      "petitioner_title": "",
-      "petitioner_gender": "",
-      "complaint_subject": "",
-      "month": "",
-      "year": null
-    },
-    {
-      "decree_id": 59,
-      "petitioner_name": "Vestal",
-      "petitioner_title": "",
-      "petitioner_gender": "",
-      "complaint_subject": "",
-      "month": "",
-      "year": null
-    },
-    {
-      "decree_id": 60,
-      "petitioner_name": "Endicot",
-      "petitioner_title": "",
-      "petitioner_gender": "",
-      "complaint_subject": "",
-      "month": "",
-      "year": null
-    },
-    {
       "decree_id": 61,
-      "petitioner_name": "Kayseri",
-      "petitioner_title": "",
-      "petitioner_gender": "",
-      "complaint_subject": "",
-      "month": "",
+      "petitioner_name": "Hüseyin Imam",
+      "petitioner_title": "Imam/Waqf trustee",
+      "petitioner_gender": "male",
+      "complaint_subject": "illegal taxation",
+      "month": "Zilhicce",
       "year": null
+    },
+    {
+      "decree_id": 62,
+      "petitioner_name": "Hasan Agha of the Old Palace",
+      "petitioner_title": "Agha of the Palace/Palace Official",
+      "petitioner_gender": "male",
+      "complaint_subject": "Waqf Abuse & Unlawful Salary Claims",
+      "month": "Muharrem (29 Muharrem)",
+      "year": 1059.0
     }
   ],
   "locations": [
@@ -1114,6 +1096,30 @@
       "receiver_location": "Kalkandelen",
       "lat": 42.0097,
       "long": 20.9714
+    },
+    {
+      "location_id": 76,
+      "decree_id": 61,
+      "location_name": "Syria",
+      "receiver_location": "Karaba",
+      "lat": 33.5138,
+      "long": 36.2765
+    },
+    {
+      "location_id": 77,
+      "decree_id": 62,
+      "location_name": "Turkey",
+      "receiver_location": "Gelembe",
+      "lat": 39.1764,
+      "long": 27.8344
+    },
+    {
+      "location_id": 78,
+      "decree_id": 62,
+      "location_name": "Turkey",
+      "receiver_location": "Ayasuluk",
+      "lat": 37.95049774,
+      "long": 27.36526513
     }
   ],
   "receivers": [
@@ -1619,8 +1625,18 @@
     },
     {
       "receiver_id": 101,
-      "decree_id": 58,
-      "receiver_title": ""
+      "decree_id": 61,
+      "receiver_title": "Kadi"
+    },
+    {
+      "receiver_id": 102,
+      "decree_id": 62,
+      "receiver_title": "Kadi"
+    },
+    {
+      "receiver_id": 103,
+      "decree_id": 62,
+      "receiver_title": "Kadi"
     }
   ],
   "defendants": [
@@ -1987,6 +2003,20 @@
       "defendant_name": "Defaulting Sub-Commanders (Rakka–Birecik)",
       "defendant_category": "Military / Garrison Officers",
       "defendant_status": "Military / Armed"
+    },
+    {
+      "defendant_id": 53,
+      "decree_id": 61,
+      "defendant_name": "Local Authorities (Mîr-i Mîran ve Voyvodalar)",
+      "defendant_category": "Military / Garrison Officers",
+      "defendant_status": "Military / Tax collector"
+    },
+    {
+      "defendant_id": 54,
+      "decree_id": 62,
+      "defendant_name": "Unlawful Beneficiaries",
+      "defendant_category": "Military",
+      "defendant_status": "Military / Garrison Officers"
     }
   ],
   "financial_claims": [
@@ -2457,6 +2487,24 @@
       "normalized_gurus": 470.0,
       "claim_type": "Commander's Debt Claim",
       "quantification": "Archival Estimate (Garrison Debt)"
+    },
+    {
+      "claim_id": 53,
+      "decree_id": 61,
+      "amount_gurus": 0,
+      "amount_akce": 0,
+      "normalized_gurus": 0.0,
+      "claim_type": "Waqf Stipend & Property",
+      "quantification": "Archival Estimate (Waqf Stipend)"
+    },
+    {
+      "claim_id": 54,
+      "decree_id": 62,
+      "amount_gurus": 0,
+      "amount_akce": 0,
+      "normalized_gurus": 0.0,
+      "claim_type": "Waqf",
+      "quantification": "Appointment"
     }
   ],
   "admin_hierarchy": [
@@ -2883,6 +2931,22 @@
       "sancak": "Paşa Sancağı",
       "kaza": "Pirlepe ve Kalkandelen",
       "karye_or_nefs": "Kaza-i Pirlepe"
+    },
+    {
+      "hier_id": 54,
+      "decree_id": 61,
+      "eyalet": "Şam Eyaleti",
+      "sancak": "Şam Sancağı",
+      "kaza": "Şam-ı Şerif",
+      "karye_or_nefs": "Karaba Karyesi"
+    },
+    {
+      "hier_id": 55,
+      "decree_id": 62,
+      "eyalet": "Anadolu Eyaleti",
+      "sancak": "Saruhan / Aydın Sancağı",
+      "kaza": "Gelembe ve Ayasuluğ",
+      "karye_or_nefs": "Lands of the Isa Bey Waqf"
     }
   ],
   "resolutions": [
@@ -3249,6 +3313,20 @@
       "directive_type": "Tahsil Emri (Debt Enforcement)",
       "directive_summary": "Recover debt claimed by Commander Ramazan across Rakka and Birecik.",
       "target_authority": "Kadi & Pasha"
+    },
+    {
+      "resolution_id": 53,
+      "decree_id": 61,
+      "directive_type": "Exemption Order & Protection Directive",
+      "directive_summary": "Decreed that Karaba village—endowed to the tomb of Prophet Yahya—and its inhabitants be protected according to their tax-exemption certificate (mu‘afiyetnâme), strictly prohibiting provincial governors (mîr-i mîran) and voivodes from imposing unlawful taxes (tekâlif-i şâkka) contrary to Islamic law and imperial regulations.",
+      "target_authority": "Kadi of Damascus"
+    },
+    {
+      "resolution_id": 54,
+      "decree_id": 62,
+      "directive_type": "Injunction & Enforcement of Waqf Stipulations",
+      "directive_summary": "Decreed to the Kadis of Gelembe and Ayasuluğ following a petition from Hasan Agha (Chief of the New Palace) that any individuals claiming unauthorized stipends or positions from the deceased İsa Bey Waqf via military patents or tomb assignments contrary to Islamic law and endowment deeds (şurût-ı vâkıf) be strictly prevented and denied payments.",
+      "target_authority": "Kadi"
     }
   ]
 }
