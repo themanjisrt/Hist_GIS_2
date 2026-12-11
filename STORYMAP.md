@@ -12,6 +12,19 @@ the data pipeline that carry out the design.
 The images of the original StoryMap are not included in this file; their
 captions are kept as *Figure* notes.
 
+**Live dashboard:** [Open the site](https://themanjisrt.github.io/Hist_GIS_2/)
+
+## Local Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open <http://127.0.0.1:5000> in a browser. The root-level `index.html` is retained for static hosting.
+
 ## Contents
 
 Part 1. Research Design
@@ -64,15 +77,15 @@ separating complaint registers from the *Mühimme Defterleri* (Imperial Registry
 and institutionalizing a unique class of registers known as *Şikayet Defterleri*
 (Registers of Complaint). This particular class of registers continued until
 1742, at which point the government localized them according to their respective
-regions.
+regions (şikayet ahkam defterleri).
 
 **Figure: Map of the Ottoman Empire. Figure: Şikayet Defteri 1649–1650.**
 
 In this project, by focusing on the *1 numaralı Şikayet Defteri* (Register of
 Complaint no. 1), I will be analyzing the spatial aspect of the registers. No. 1
 has 860 registers, which came from different parts of the empire between 1649
-and 1650 (h. 1059–1060). The main goal of the project can be divided into two
-branches.
+and 1650 (h. 1059–1060). However, I focused on 60 entry of these registers to
+examine the capastiy of the project. The main goal of the project can be divided into two branches.
 
 In the first branch, the project aims to determine the geography of the
 complaints on the map and indicate a density map via ArcGIS. By visualizing the
@@ -81,6 +94,7 @@ global history of petitioning research and emphasize the Ottoman context, which
 was overlooked by the historians. This branch will question which part of the
 empire was more connected to Istanbul, where the sultan and his court were
 based.
+        **update: While the geography of the petitions holds an importance (still), utilizing only one register was not helpful to emphasize the geography.**
 
 The second branch of the project will determine who was able to send petitions
 and complaints to the imperial capital. In theory, everyone in the empire,
@@ -274,14 +288,11 @@ Ottoman Empire's experience and by utilizing digital humanities.
 
 ### Work Flow
 
-I will begin my two-month workflow by structuring archival data from the 860
-decrees in *1 numaralı Şikayet Defteri* into a master dataset. I will extract
+I will begin my two-month workflow by structuring archival data in *1 numaralı Şikayet Defteri* into a master dataset. I will extract
 essential variables for spatial mapping: record identification, dates,
 settlement origins, complaint categories, petitioner status, and petitioner
 demographics (gender, confession, social class). To prevent delays, I will
-cross-reference Ottoman place names using "Dictionary of Ottoman Geographical
-Place Names with Sources" (T.C. Cumhurbaşkanlığı Devlet Arşivleri Başkanlığı
-2020).
+cross-reference Ottoman place names using Dictionary of *Dictionary of Ottoman Geographical Place Names with Sources (T.C. Cumhuriyet Devlet Arşivleri Başkanlığı 2020)*.
 
 During the second phase, I will import my geocoded dataset into ArcGIS Pro to
 create a dynamic point layer with demographic and thematic attributes. I will
@@ -331,6 +342,9 @@ imperial decrees, and are there any exceptions in the system? These are the
 questions that `receiver_table` asks. `Location_table` will serve as the main X,
 Y coordinate table to indicate the necessary point on the map that contains the
 specific `decree_id`, petitioner, and receiver information.
+
+> For mor information please check the data entry guide.
+>[link](DATA_ENTRY_GUIDE.md)
 
 However, when the amount of data increases, the points on the map multiply; it
 gets harder to understand the context and main idea of the map. To avoid
@@ -514,6 +528,7 @@ Two helper addresses support the work:
 
 The server runs locally with `python app.py` and opens at
 `http://127.0.0.1:5000`.
+
 
 ### Step 4. Front end: how the page draws itself
 
