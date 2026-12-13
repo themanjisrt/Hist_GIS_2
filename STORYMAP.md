@@ -12,7 +12,7 @@ the data pipeline that carry out the design.
 The images of the original StoryMap are not included in this file; their
 captions are kept as *Figure* notes.
 
-**Live dashboard:** [Open the site](https://themanjisrt.github.io/Hist_GIS_2/)
+**Live dashboard:** [Ottoman HGIS Web Explorer (1649–1650)](https://themanjisrt.github.io/Hist_GIS_2/)
 
 ## Local Setup
 
@@ -346,7 +346,7 @@ Y coordinate table to indicate the necessary point on the map that contains the
 specific `decree_id`, petitioner, and receiver information.
 
 > For mor information please check the data entry guide.
->[link](DATA_ENTRY_GUIDE.md)
+>[Data Entry Guide](DATA_ENTRY_GUIDE.md)
 
 However, when the amount of data increases, the points on the map multiply; it
 gets harder to understand the context and main idea of the map. To avoid
