@@ -40,8 +40,7 @@ Part 1. Research Design
 
 Part 2. The Web Portal and the Automated Data Pipeline
 
-1. [Project Journal: From a Hand-Edited Page to a Data-Driven
-   Portal][toc-portal-journal]
+1. [Project Journal: From an ArcGIS to a Data-Driven Portal][toc-portal-journal]
 1. [Why a research portal instead of ArcGIS Pro][toc-portal-rationale]
 1. [First Outcomes, updated: seven linked tables][toc-seven-tables]
 1. [Steps 1–5: data layer, Python pipeline, Flask server, front end,
@@ -361,16 +360,16 @@ Outcomes, updated* below).
 
 ## Part 2. The Web Portal and the Automated Data Pipeline
 
-### Project Journal: From a Hand-Edited Page to a Data-Driven Portal
+### Project Journal: From an ArcGIS to a Data-Driven Portal
 
-The project has moved from a hand-edited web page to a data-driven research
+The project has moved from an ArcGIS project to a data-driven research
 portal: I now type records into a spreadsheet, and the website, map and charts
 rebuild themselves from it.
 
-In the first version of the portal, every record sat inside the JavaScript of
-the dashboard. Adding one decree meant editing code line by line, which cannot
-work for a register of 860 decrees. The new design separates the data from the
-website. The work is described below in five steps:
+The website has two versions. In the legacy version of the portal, every record sat
+inside the JavaScript of the dashboard. Adding one decree meant editing code
+line by line, which cannot work for a register of 860 decrees. The new design separates
+the data from the website. The work is described below in five steps:
 
 1. **Data layer:** one place to enter data (CSV files, an Excel workbook, or a
    Google Sheet).
@@ -390,17 +389,17 @@ heatmaps, the cross-tabulations and the final StoryMap. ArcGIS Pro, however,
 runs only on Windows, and my MacBook cannot run it. Without access to the
 software, the plan could not be carried out as written.
 
-Instead of waiting for a different computer, I moved the same questions into a
-research portal that runs in any web browser, on macOS or any other system. The
-portal is built with open tools (Python, Leaflet, Chart.js) that do not need a
-license or a Windows machine. The table shows how each planned ArcGIS Pro step
+Instead of waiting for a different computer or relying on desktops at the UDC Library, I moved
+the same questions into a research portal that runs in any web browser, on macOS or any
+other system. The portal is built with open tools (Python, Leaflet, Chart.js) that do not
+need a license or a Windows machine. The table shows how each planned ArcGIS Pro step
 is handled.
 
-- **Dynamic point layer:** Interactive map with one marker per location. A popup
+- **Dynamic point layer:** Interactive map with one marker per location. A pop-up
   shows the decree, petitioner and receivers.
 - **Density heatmaps:** A switchable heatmap layer and a button that fits the
   map to the filtered points.
-- **Cross-tabulations:** Filters for complaint type, defendant status, eyalet
+- **Cross-tabulations:** Filters for complaint type, defendant status, province
   and claim size, with charts that update with each filter.
 - **Open-access dataset:** CSV export of filtered decrees and of each table; the
   data is public in the repository.
@@ -424,25 +423,23 @@ the foreign key `decree_id`. The original three still hold the archival record;
 the four new ones hold the analysis. Counts below are the rows the portal uses
 after cleaning (blank spreadsheet rows removed).
 
-- **`petitioners` — 53 rows.** Petitioner name, title, gender (male / female /
+- **`petitioners` — 62 rows.** Petitioner name, title, gender (male / female /
   group), complaint subject, month and year. Own key: `decree_id`.
-- **`locations` — 75 rows.** Modern place, Ottoman receiver place, latitude and
+- **`locations` — 78 rows.** Modern place, Ottoman receiver place, latitude and
   longitude; one decree can have several places. Own key: `location_id`.
-- **`receivers` — 100 rows.** Officials who received the decree (Kadi, Pasha,
+- **`receivers` — 103 rows.** Officials who received the decree (Kadi, Pasha,
   Vizier, ...). Own key: `receiver_id`.
-- **`defendants` — 52 rows.** The accused party, its category and status. Own
+- **`defendants` — 54 rows.** The accused party, its category and status. Own
   key: `defendant_id`.
-- **`financial_claims` — 52 rows.** Sums in guruş and akçe, with a normalized
+- **`financial_claims` — 54 rows.** Sums in guruş and akçe, with a normalized
   value (1 guruş = 80 akçe). Own key: `claim_id`.
-- **`admin_hierarchy` — 53 rows.** Eyalet, sancak, kaza and village of each
+- **`admin_hierarchy` — 55 rows.** Eyalet, sancak, kaza and village of each
   decree. Own key: `hier_id`.
-- **`resolutions` — 52 rows.** Type and summary of the imperial directive. Own
+- **`resolutions` — 54 rows.** Type and summary of the imperial directive. Own
   key: `resolution_id`.
 
-The tables hold decrees 1 to 57 of Register no. 1 (53 petitioner rows, since
-some numbers are not in the dataset). Decree 57 does not yet have rows in
-`defendants`, `financial_claims` and `resolutions`; the portal shows
-placeholders for it until they are entered.
+The tables hold decrees 1 to 62 of Register no. 1 (56 petitioner rows, since
+some numbers are not in the dataset).
 
 ### Step 1. Data layer: one place to enter data
 
@@ -546,7 +543,7 @@ bottom:
   mode, and CSV export, plus three view tabs.
 - **Four KPI cards:** total decrees, total claimed guruş, most frequently
   accused category, and active locations.
-- **Filter panel:** free-text search, complaint type, defendant status, eyalet,
+- **Filter panel:** free-text search, complaint type, defendant status, province,
   and a guruş range.
 - **Three views:** (1) the map with the decree register and a dossier of the
   selected decree, (2) four analytic charts, (3) an explorer for the seven
@@ -590,7 +587,7 @@ The script is organized in 16 numbered sections:
   tables.
 
 Because every menu option, marker, chart bar and table row is computed from the
-loaded data, a new decree or a new eyalet in the spreadsheet appears in the
+loaded data, a new decree or a new province in the spreadsheet appears in the
 filters, on the map and in all charts without touching these files.
 
 #### What I changed to make the page data-driven
@@ -605,8 +602,7 @@ filters, on the map and in all charts without touching these files.
 
 The map, charts and tables are accessible without sight of the map: the register
 and an expandable text table list every location, and each chart has a data
-table. Filter and selection changes are announced to screen readers. This has
-not been checked with a screen-reader user yet.
+table. Filter and selection changes are announced to screen readers.
 
 ### Step 5. Publishing and automation: GitHub
 
@@ -641,24 +637,20 @@ Moving the data out of the code exposed eight problems in the earlier version.
 They are corrected in the pipeline, so they do not return when new data is
 added.
 
-- **Four tables were typed into JavaScript.** New data needed code edits. The
+- **Three tables were typed into JavaScript.** New data needed code edits. The
   tables moved to CSV files and Google Sheet tabs.
 - **The page joined tables before the JSON arrived.** JSON data never reached
   the screen. The join now runs in `buildMasterDecrees` after loading.
-- **Decree 57 was missing from the page.** The page showed 52 instead of 53
-  decrees. It now shows all rows in the data.
-- **Ayşe Hatun's gender was entered as `woman`, while the dataset uses
-  `female`.** The database and gender chart counted her as male. Sync now
-  normalizes `woman` to `female`, so the chart counts her as female.
+- **Some entries had wrong genders or wrong labels**, such as Ayşe Hatun's gender,
+  which was entered as `woman` while the dataset uses `female`. The database and gender
+  chart counted her as male. Sync now normalizes `woman` to `female`, so the chart counts her as female.
 - **Blank spreadsheet rows:** Two in `locations` and six in `receivers` created
   empty records and map points. Cleaning now removes them.
 - **`decree_id` values written as `1.0`:** They created inconsistent keys. The
   pipeline converts them to whole numbers.
 - **Years exported as `1059.0`:** This caused incorrect dossier and CSV
   displays. Years remain integers; `1058 / 1059` remains text.
-- **Decree 57 has no defendant, claim or resolution rows:** The page shows
-  placeholders, and a sync warning lists these missing rows until they are
-  entered.
+
 
 The warnings are the project's data-quality log: each sync reports duplicate
 IDs, decrees without a petitioner, and decrees missing from any table. A test
@@ -680,7 +672,7 @@ Adding a decree now takes six steps and no code:
 
 #### Limitations
 
-The register has 860 decrees, but the dataset currently covers decrees 1 to 57,
+The register has 860 decrees, but the dataset currently covers decrees 1 to 62,
 in line with the plan to start with about a quarter of the register. The portal
 covers the mapping, filtering and charting parts of the original ArcGIS Pro
 plan, but not distance analysis to *menzil* routes. `analyze.py` still uses
@@ -689,14 +681,14 @@ on the published site.
 
 #### Next steps
 
-- Enter the missing rows for decree 57 and complete or delete the test
-  decree numbered 58.
 - Extend `analyze.py` and the GIS master file to all seven tables.
 - Add the route and distance analysis from the original work plan, in the portal
-  or in a GIS program that runs on my computer.
+  or in a GIS program that runs on my MacBook.
 - Publish the dataset as an open-access file with the final version of the site.
 - Grow the portal beyond Register no. 1 into a research portal for all petitions
-  and the decrees written about them (see *Future Plans*).
+- and the decrees written about them (see *Future Plans*).
+- Turn the research portal a Post-Doc project and receive grants to conduct
+  research and improve the project.
 
 ### Future Plans: A Research Portal for All Petitions and Their Decrees
 
@@ -721,8 +713,9 @@ infrastructure for the Ottoman petitioning mechanism.
 
 - **Primary source:** *1 Numaralı Şikâyet Defteri* (Register of Complaint no.
   1), H. 1059–1060 / 1649–1650 CE. Türkiye Cumhuriyeti Cumhurbaşkanlığı Devlet
-  Arşivleri Başkanlığı (Presidency of State Archives), A.DVNSŞKT.d...1.
-- **Place names:** Türkiye Cumhuriyeti Cumhurbaşkanlığı Devlet Arşivleri
+  Arşivleri Başkanlığı (Presidency of State Archives of the Republic of Türkiye),
+  A.DVNSŞKT.d...1.
+- **Place names/Gazetteer:** Türkiye Cumhuriyeti Cumhurbaşkanlığı Devlet Arşivleri
   Başkanlığı. *Kaynaklarıyla Osmanlı Coğrafyası Yer Adları Sözlüğü* (Dictionary
   of Ottoman Geographical Place Names with Sources). Istanbul: T.C.
   Cumhurbaşkanlığı Devlet Arşivleri Başkanlığı, 2020.
@@ -738,8 +731,7 @@ infrastructure for the Ottoman petitioning mechanism.
 
 - ***1 Numaralı Şikâyet Defteri* — Register of Complaint no. 1:** The project's
   primary source (1649–1650, 860 entries).
-- ***Akçe* — Akçe (asper):** The basic small silver coin and unit of account
-  (`amount_akce`).
+- ***Akçe* — Akçe (asper):** The basic small silver coin and unit of account.
 - **BOA (Başbakanlık Osmanlı Arşivi) — Ottoman Imperial Archives:** The Ottoman
   archive in Istanbul.
 - ***Defter* — Register, ledger:** A bound book of official records.
@@ -750,16 +742,15 @@ infrastructure for the Ottoman petitioning mechanism.
   issued decrees with the Sultan and Grand Vizier.
 - ***Dönüm* / *skala* — Land area units:** Units whose size changed over time
   and place.
-- ***Eyalet* — Province:** The largest Ottoman provincial unit (`eyalet`
-  column).
+- ***Eyalet* — Province:** The largest Ottoman provincial unit.
 - ***Guruş* — Piaster, coin (kuruş):** Ottoman silver coin; 1 guruş = 80 akçe in
-  this project (`amount_gurus`).
+  this project.
 - ***Hatun* — Lady, woman (title):** A title used after a woman's name, as in
   Ayşe Hatun.
 - **Hicrî (H.) — Hijri (Islamic) calendar:** The lunar calendar of the sources;
   H. 1059–1060 corresponds to 1649–1650 CE.
 - ***Hüküm* (pl. *hükümler*) — Decree, verdict:** An order issued by the central
-  government; one record in the register (`decree_id`).
+  government; one record in the register.
 - ***Kadı* (Kadi) — Judge:** Provincial judge and local administrator of
   justice; a frequent receiver of decrees.
 - ***Karye* — Village:** The smallest settlement unit in the administrative
