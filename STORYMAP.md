@@ -611,9 +611,9 @@ not been checked with a screen-reader user yet.
 ### Step 5. Publishing and automation: GitHub
 
 The project lives in a public GitHub repository,
-[themanjisrt/Hist_GIS_2](https://github.com/themanjisrt/Hist_GIS_2). Everything
-described above is in it: the data, the scripts, the web files, and one
-automation file.
+[themanjisrt/History_GIS_2026_Research_Portal](https://github.com/themanjisrt/History_GIS_2026_Research_Portal/tree/main).
+Everything described above is in it: the data, the scripts, the web files, and
+one automation file.
 
 - **Version history.** Every change to the data or code is saved with a date, so
   earlier states of the dataset can be recovered and cited.
